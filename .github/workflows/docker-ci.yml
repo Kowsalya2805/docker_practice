@@ -15,6 +15,17 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pytest
+        run: python -m pip install pytest
+
+      - name: Run Automated Tests
+        run: python -m pytest tests/ -v
+
       - name: Build Docker Image
         run: docker build -t my-first-docker-app .
 
