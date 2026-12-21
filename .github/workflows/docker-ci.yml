@@ -31,3 +31,19 @@ jobs:
 
       - name: Verify Docker Image
         run: docker images
+
+
+      - name: Run Docker Container
+        run: |
+          docker run -d --name test-container -p 8000:8000 my-first-docker-app
+
+      - name: Test Container
+        run: |
+          sleep 5
+          docker ps
+          curl --fail http://localhost:8000
+
+      - name: Stop Container
+        if: always()
+        run: docker rm -f test-container
+
